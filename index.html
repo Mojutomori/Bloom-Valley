@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Valley Nursery - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">🌱</div>
+                <div class="logo-text">Bloom Valley</div>
+            </a>
+            <nav class="nav">
+                <a href="#" class="nav-link active" onclick="showPage('home')" data-page="home">Home</a>
+                <a href="#" class="nav-link" onclick="showPage('gallery')" data-page="gallery">Gallery</a>
+                <a href="#" class="nav-link" onclick="showPage('about')" data-page="about">About Us</a>
+                <a href="#" class="nav-link" onclick="showPage('events')" data-page="events">Garden Events</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page fade-in">
+            <section class="hero">
+                <h1>Welcome to Bloom Valley Nursery</h1>
+                <p>Your premier destination for beautiful plants, expert gardening advice, and everything you need to create your dream garden. From vibrant flowers to robust vegetables, we help your garden flourish.</p>
+                <a href="#" class="cta-button" onclick="showPage('gallery')">Explore Our Plants</a>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🌺</div>
+                    <h3>Premium Quality Plants</h3>
+                    <p>Hand-selected, healthy plants from trusted growers. Each plant is carefully nurtured to ensure it thrives in your garden.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h3>Expert Garden Advice</h3>
+                    <p>Our experienced horticulturists provide personalized guidance to help you succeed with any gardening project, big or small.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏡</div>
+                    <h3>Complete Garden Solutions</h3>
+                    <p>From soil and fertilizers to tools and décor, we offer everything you need to create and maintain a beautiful garden space.</p>
+                </div>
+            </section>
+
+            <section class="products-preview">
+                <h2>Featured Plant Categories</h2>
+                <div class="product-grid">
+                    <div class="product-item">
+                        <div class="product-icon">🌹</div>
+                        <h3>Flowering Plants</h3>
+                        <p>Beautiful blooms for every season</p>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-icon">🥬</div>
+                        <h3>Vegetables & Herbs</h3>
+                        <p>Fresh, organic growing starts</p>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-icon">🌳</div>
+                        <h3>Trees & Shrubs</h3>
+                        <p>Landscape-quality specimens</p>
+                    </div>
+                    <div class="product-item">
+                        <div class="product-icon">🏠</div>
+                        <h3>Houseplants</h3>
+                        <p>Indoor greenery for your home</p>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#" class="cta-button" onclick="showPage('gallery')">View All Plants</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Gallery Page -->
+        <div id="galleryPage" class="page" style="display: none;">
+            <h2 style="text-align: center; color: #2d5016; margin-bottom: 30px; font-size: 2.5em;">Our Plant Collection</h2>
+            
+            <div class="cart-controls">
+                <button class="view-cart-btn" onclick="viewCart()">🛒 View Cart (<span id="cartCount">0</span>)</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img1.jpeg" alt="Red Rose Bush" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Red Rose Bush</h3>
+                        <p>Classic red roses, perfect for romantic gardens. Blooms repeatedly throughout the growing season.</p>
+                        <div class="price">$24.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Red Rose Bush', 24.99, 'images/img1.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img2.jpeg" alt="Sunflower Seeds" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Sunflower Seeds</h3>
+                        <p>Giant sunflowers that can grow up to 10 feet tall. Perfect for summer gardens and attracting birds.</p>
+                        <div class="price">$12.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Sunflower Seeds', 12.99, 'images/img2.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img3.jpeg" alt="Herb Garden Kit" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Herb Garden Kit</h3>
+                        <p>Complete starter kit with basil, rosemary, thyme, and oregano. Everything needed for fresh cooking herbs.</p>
+                        <div class="price">$34.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Herb Garden Kit', 34.99, 'images/img3.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img4.jpeg" alt="Tropical Hibiscus" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Tropical Hibiscus</h3>
+                        <p>Vibrant tropical flowers in various colors. Great for containers or warm climate gardens.</p>
+                        <div class="price">$29.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Tropical Hibiscus', 29.99, 'images/img4.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img5.jpeg" alt="Organic Lettuce Mix" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Organic Lettuce Mix</h3>
+                        <p>Variety pack of organic lettuce seeds including romaine, butterhead, and leaf lettuce.</p>
+                        <div class="price">$8.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Organic Lettuce Mix', 8.99, 'images/img5.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img6.jpeg" alt="Japanese Maple" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Japanese Maple</h3>
+                        <p>Stunning ornamental tree with beautiful fall colors. Perfect centerpiece for any garden.</p>
+                        <div class="price">$89.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Japanese Maple', 89.99, 'images/img6.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img7.jpeg" alt="Tulip Bulbs" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Tulip Bulbs</h3>
+                        <p>Premium spring tulip bulbs in mixed colors. Plant in fall for beautiful spring blooms.</p>
+                        <div class="price">$19.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Tulip Bulbs', 19.99, 'images/img7.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img8.jpeg" alt="Succulent Collection" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Succulent Collection</h3>
+                        <p>Low-maintenance succulent variety pack. Perfect for beginners or indoor gardening.</p>
+                        <div class="price">$22.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Succulent Collection', 22.99, 'images/img8.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-image">
+                        <img src="images/img9.jpeg" alt="Hot Pepper Plants" loading="lazy">
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>Hot Pepper Plants</h3>
+                        <p>Spicy pepper variety including jalapeño, habanero, and ghost peppers for the adventurous gardener.</p>
+                        <div class="price">$16.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Hot Pepper Plants', 16.99, 'images/img9.jpeg')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Us Page -->
+        <div id="aboutPage" class="page" style="display: none;">
+            <h2 style="text-align: center; color: #2d5016; margin-bottom: 30px; font-size: 2.5em;">About Bloom Valley Nursery</h2>
+            
+            <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                <h3 style="color: #2d5016; margin-bottom: 20px;">Our Story</h3>
+                <p style="margin-bottom: 20px; color: #666; line-height: 1.8;">
+                    Founded in 1995, Bloom Valley Nursery has been serving the local gardening community for over 25 years. 
+                    What started as a small family business has grown into the region's premier destination for quality plants, 
+                    expert advice, and complete gardening solutions.
+                </p>
+                <p style="margin-bottom: 20px; color: #666; line-height: 1.8;">
+                    Our mission is to help every customer create beautiful, thriving gardens while promoting sustainable 
+                    gardening practices and environmental stewardship. We believe that gardening connects us to nature 
+                    and brings joy to everyday life.
+                </p>
+                
+                <h3 style="color: #2d5016; margin: 30px 0 20px;">Business Hours</h3>
+                <table class="hours-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Hours</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Monday - Friday</strong></td>
+                            <td>8:00 AM - 6:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Saturday</strong></td>
+                            <td>8:00 AM - 7:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sunday</strong></td>
+                            <td>10:00 AM - 5:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Holidays</strong></td>
+                            <td>Closed on major holidays</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <h3 style="color: #2d5016; margin-bottom: 20px; font-size: 1.5em;">Contact Us</h3>
+                <p style="margin-bottom: 30px; color: #666;">
+                    Have questions about our plants or need gardening advice? Send us a message and our experts will get back to you!
+                </p>
+                
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email Address *</label>
+                    <input type="email" id="customerEmail" name="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="tel" id="customerPhone" name="customerPhone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerAddress">Address</label>
+                    <input type="text" id="customerAddress" name="customerAddress" placeholder="For delivery inquiries">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerMessage">Message / Custom Order Details *</label>
+                    <textarea id="customerMessage" name="customerMessage" rows="5" required placeholder="Tell us about your gardening needs, ask questions, or describe a custom order..."></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="customOrder" name="customOrder">
+                    <label for="customOrder">This is a custom order request</label>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">Submit Message</button>
+                    <button type="button" class="clear-btn" onclick="clearForm()">Clear Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Garden Events Page -->
+        <div id="eventsPage" class="page" style="display: none;">
+            <h2 style="text-align: center; color: #2d5016; margin-bottom: 30px; font-size: 2.5em;">Garden Events & Workshops</h2>
+            
+            <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                <h3 style="color: #2d5016; margin-bottom: 20px;">Upcoming Events</h3>
+                <p style="margin-bottom: 30px; color: #666; line-height: 1.8;">
+                    Join us for educational workshops, seasonal celebrations, and community gardening events. 
+                    Learn from our experts and connect with fellow gardening enthusiasts!
+                </p>
+                
+                <div class="features">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #fff8dc, #f0f8e8);">
+                        <div class="feature-icon">📚</div>
+                        <h3>Beginner Gardening Workshop</h3>
+                        <p><strong>Every Saturday at 10 AM</strong><br>
+                        Learn the basics of soil preparation, planting, and plant care. Perfect for new gardeners!</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #ffe4e1, #f0f8e8);">
+                        <div class="feature-icon">🌱</div>
+                        <h3>Spring Planting Festival</h3>
+                        <p><strong>March 15-17</strong><br>
+                        Celebrate the arrival of spring with special discounts, demonstrations, and free plant giveaways!</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #e6f3ff, #f0f8e8);">
+                        <div class="feature-icon">🥕</div>
+                        <h3>Vegetable Garden Masterclass</h3>
+                        <p><strong>Monthly - First Sunday</strong><br>
+                        Advanced techniques for growing productive vegetable gardens year-round.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                <h3 style="color: #2d5016; margin-bottom: 20px;">Community Involvement</h3>
+                <div class="features">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #2d5016, #6b8e23); color: white;">
+                        <div class="feature-icon">🏫</div>
+                        <h3 style="color: white;">School Garden Program</h3>
+                        <p style="color: white;">We partner with local schools to create educational gardens, teaching children about plant science and healthy eating.</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #2d5016, #6b8e23); color: white;">
+                        <div class="feature-icon">🌍</div>
+                        <h3 style="color: white;">Community Beautification</h3>
+                        <p style="color: white;">Annual volunteer events to plant flowers and trees in public spaces, making our community more beautiful.</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #2d5016, #6b8e23); color: white;">
+                        <div class="feature-icon">♻️</div>
+                        <h3 style="color: white;">Sustainability Initiative</h3>
+                        <p style="color: white;">Promoting organic gardening, composting workshops, and native plant conservation efforts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #e7a827, #fbd6ce); padding: 40px; border-radius: 15px; margin-bottom: 30px;">
+                <h3 style="color: #2d5016; margin-bottom: 20px; text-align: center;">Customer Testimonials</h3>
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">⭐</div>
+                        <h3>"Absolutely Amazing Service!"</h3>
+                        <p>"The staff at Bloom Valley helped me transform my backyard into a beautiful garden paradise. Their expertise is unmatched!" - Sarah M.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌟</div>
+                        <h3>"Quality Plants Every Time"</h3>
+                        <p>"I've been shopping here for years. The plants are always healthy and the advice is spot-on. Highly recommended!" - Mike D.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💚</div>
+                        <h3>"Community Focused"</h3>
+                        <p>"Love how involved they are in our community. The workshops are educational and fun for the whole family!" - Jennifer L.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Your Shopping Cart</h2>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div id="cartItems">
+                <p style="text-align: center; color: #666;">Your cart is empty</p>
+            </div>
+            <div class="cart-buttons" id="cartButtons" style="display: none;">
+                <button class="cart-btn process-order-btn" onclick="processOrder()">Process Order</button>
+                <button class="cart-btn clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="subscribe-section">
+                    <h3>🌱 Stay Connected</h3>
+                    <p>Subscribe to our newsletter for gardening tips, seasonal advice, and special offers!</p>
+                    <form class="subscribe-form" id="subscribeForm">
+                        <input type="email" id="subscribeEmail" placeholder="Enter your email" required>
+                        <button type="submit" class="subscribe-btn">Subscribe</button>
+                    </form>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📌</a>
+                    </div>
+                </div>
+                <div class="footer-nav">
+                    <h3>Quick Links</h3>
+                    <div class="footer-nav-links">
+                        <a href="#" onclick="showPage('home')">Home</a>
+                        <a href="#" onclick="showPage('gallery')">Plant Gallery</a>
+                        <a href="#" onclick="showPage('about')">About Us</a>
+                        <a href="#" onclick="showPage('events')">Garden Events</a>
+                        <a href="#" onclick="showPage('about')">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bloom Valley Nursery. All rights reserved. | Growing dreams since 1995</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
